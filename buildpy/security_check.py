@@ -4,6 +4,7 @@ import sys
 import typing
 
 import click
+import typing_extensions
 
 from buildpy.util import GitHubAnnotationsReporter
 from buildpy.util import Message
@@ -98,6 +99,7 @@ class BanditMessageParser(MessageParser):
             return 'warning'
         return 'error'
 
+    @typing_extensions.override
     def parse_messages(self, rawMessages: list[str]) -> list[Message]:
         output: list[Message] = []
         for rawRawMessage in rawMessages:

@@ -3,6 +3,7 @@ import json
 import os
 from collections import defaultdict
 
+import typing_extensions
 from simple_chalk import chalk
 
 
@@ -32,6 +33,7 @@ class KibaReporter:
 
 
 class GitHubAnnotationsReporter(KibaReporter):
+    @typing_extensions.override
     def create_output(self, messages: list[Message]) -> str:
         annotations = []
         for message in messages:
@@ -59,6 +61,7 @@ class PrettyReporter(KibaReporter):
             summary += str(chalk.yellow(f'{warningCount} warnings'))
         return summary
 
+    @typing_extensions.override
     def create_output(self, messages: list[Message]) -> str:
         fileMessageMap = defaultdict(list)
         for message in messages:
