@@ -40,7 +40,7 @@ test-ci:
 	@ echo "Not Supported"
 
 clean:
-	@ rm -rf ./.mypy_cache ./__pycache__ ./build ./dist
+	@ rm -rf ./__pycache__ ./build ./dist
 
 publish: build
 	@ uv publish

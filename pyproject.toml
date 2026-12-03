@@ -8,7 +8,6 @@ dependencies = [
     "asyncclick~=8.4.2",
     "bandit~=1.9.4",
     "bump-my-version~=1.8.1",
-    "mypy~=2.4.1",
     "pytest~=9.2.0",
     "pytest-asyncio~=1.5.0",
     "pytest-json-report~=1.5.0",
