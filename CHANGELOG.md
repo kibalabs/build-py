@@ -15,8 +15,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - [MINOR] Added pytest running with test-check
 - [MINOR] Remove pylint completely
 - [MAJOR] Switch type checking to ty by default
+- [MINOR] `type-check` (ty) enables the ty rules that match the bundled mypy config's strict settings (`dynamic-function-decorator-return`, `missing-type-argument`, `redundant-cast`, `unsound-return`, `unused-ignore-comment`, `unused-type-ignore-comment`) plus `unsound-assignment` and `unsound-yield`, which stop `Any` from untyped code leaking into assignments and `yield`s, unless `--config-file-path` is given
+- [MINOR] `lint-check` bans `typing.Any` and `typing_extensions.Any` (`TID251`) everywhere: annotations, generics and casts. mypy's `disallow_any_explicit` covered this and ty does not. `ANN401` stays ignored because `TID251` covers it
 
 ### Changed
+- [MAJOR] Updated ty to 1.0
 - [PATCH] Fixed version script appending a second dev part with bump-my-version 1.6.7
 - [PATCH] Fixed `version` and `publish-dev` rewriting other values in pyproject.toml that contain the current version (for example the 0.1.1 inside a `kiba-build==0.1.11.dev23` pin): only the `version = "..."` line changes
 - [PATCH] Fixed `test-check` reporting success when test files fail to import: collection errors are now reported as errors

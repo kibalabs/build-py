@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+import typing
 
 import click
 
@@ -148,7 +149,7 @@ def run(targets: list[str], outputFilename: str, outputFormat: str, configFilePa
     try:
         subprocess.check_output(command, stderr=subprocess.STDOUT, shell=True)  # noqa: S602
     except subprocess.CalledProcessError as exception:
-        messages = exception.output.decode().split('\n')
+        messages = typing.cast(bytes, exception.output).decode().split('\n')
     messageParser = BanditMessageParser()
     parsedMessages = messageParser.parse_messages(rawMessages=messages)
     reporter = GitHubAnnotationsReporter() if outputFormat == 'annotations' else PrettyReporter()

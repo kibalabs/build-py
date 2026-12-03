@@ -169,7 +169,7 @@ ignore = [
     "COM812", # missing-trailing-comma
     "Q001", # bad-quotes-multiline-string
     "Q002", # bad-quotes-docstring
-    "ANN401", # any-type - covered by type checking
+    "ANN401", # any-type - TID251 bans typing.Any everywhere, not only in signatures
     "UP015", # redundant-open-modes
     "RET504", # unnecessary-assign
     "TD003", # missing-todo-link
@@ -184,6 +184,10 @@ ignore = [
 fixable = ["ALL"]
 unfixable = []
 per-file-ignores = {}
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.Any".msg = "Use a precise type (object, a TypeVar, a Protocol or a TypedDict)"
+"typing_extensions.Any".msg = "Use a precise type (object, a TypeVar, a Protocol or a TypedDict)"
 
 [tool.ruff.lint.pyupgrade]
 keep-runtime-typing = true
