@@ -8,6 +8,7 @@ dependencies = [
     "asyncclick~=8.4.2",
     "bandit~=1.9.4",
     "bump-my-version~=1.8.1",
+    "click~=8.5.1",
     "pytest~=9.2.0",
     "pytest-asyncio~=1.5.0",
     "pytest-json-report~=1.5.0",
@@ -15,6 +16,7 @@ dependencies = [
     "simple-chalk~=0.1.0",
     "twine~=7.0.0",
     "ty~=1.0.0",
+    "typing-extensions~=4.16.0",
     "wheel~=0.48.0",
 ]
 

@@ -4,6 +4,7 @@ import sys
 import typing
 
 import click
+import typing_extensions
 
 from buildpy.util import GitHubAnnotationsReporter
 from buildpy.util import Message
@@ -13,6 +14,7 @@ from buildpy.util import is_failing
 
 
 class TyMessageParser(MessageParser):
+    @typing_extensions.override
     def parse_messages(self, rawMessages: list[str]) -> list[Message]:
         output: list[Message] = []
         for rawMessage in rawMessages:
@@ -29,15 +31,18 @@ class TyMessageParser(MessageParser):
                         column=int(match.group(3)),
                         code=match.group(5),
                         text=match.group(6).strip(),
-                        level='notice' if level == 'info' else level,
+                        # NOTE(krishan711): ty warnings are failures too: the CI annotations reporter only fails a check on errors, so warnings would otherwise pass CI while failing locally
+                        level='notice' if level == 'info' else 'error',
                     ),
                 )
         return output
 
 
-# NOTE(krishan711): ty's equivalents of the strict mypy settings build-py used before ty (https://docs.astral.sh/ty/coming-from-mypy-or-pyright/), plus unsound-assignment and unsound-yield to stop Any leaking in from untyped code
+# NOTE(krishan711): ty's equivalents of the strict mypy settings build-py used before ty (https://docs.astral.sh/ty/coming-from-mypy-or-pyright/), plus rules mypy never had: unsound-assignment and unsound-yield (Any leaking in from untyped code), missing-override-decorator and blanket-ignore-comment
 STRICT_TY_RULES = [
+    'blanket-ignore-comment',
     'dynamic-function-decorator-return',
+    'missing-override-decorator',
     'missing-type-argument',
     'redundant-cast',
     'unsound-assignment',

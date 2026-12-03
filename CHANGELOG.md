@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - [MAJOR] Switch type checking to ty by default
 - [MINOR] `type-check` enables the ty rules that match the strict mypy settings build-py used before (`dynamic-function-decorator-return`, `missing-type-argument`, `redundant-cast`, `unsound-return`, `unused-ignore-comment`, `unused-type-ignore-comment`) plus `unsound-assignment` and `unsound-yield`, which stop `Any` from untyped code leaking into assignments and `yield`s, unless `--config-file-path` is given
 - [MINOR] `lint-check` bans `typing.Any` and `typing_extensions.Any` (`TID251`) everywhere: annotations, generics and casts. mypy's `disallow_any_explicit` covered this and ty does not. `ANN401` stays ignored because `TID251` covers it
+- [MINOR] `type-check` also enables `missing-override-decorator` (every override needs `@override`, so ty reports overrides that stop overriding) and `blanket-ignore-comment` (`# ty: ignore` must name its rules)
+- [MINOR] `type-check` reports ty warnings (for example `unused-awaitable`, `deprecated`, `possibly-missing-submodule`) as errors, so the CI annotations fail on them like a local run already did
 
 ### Changed
 - [MAJOR] Updated ty to 1.0
@@ -24,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - [PATCH] Fixed `version` and `publish-dev` rewriting other values in pyproject.toml that contain the current version (for example the 0.1.1 inside a `kiba-build==0.1.11.dev23` pin): only the `version = "..."` line changes
 - [PATCH] Fixed `test-check` reporting success when test files fail to import: collection errors are now reported as errors
 - [MINOR] `lint-check`, `type-check`, `security-check` and `test-check` exit with code 1 when they print a report with any error or warning (what the report already calls "Failed"), so `make` chains stop on them. With `--output-file` they still exit 0 and leave the status to whatever reads the annotations
+- [PATCH] Declared `click` and `typing-extensions`, which build-py imports but only had through other packages
 
 ### Removed
 - [MAJOR] Removed mypy: `type-check --mypy` and the bundled `[tool.mypy]`/`[tool.pydantic-mypy]` config are gone, `type-check` only runs ty
