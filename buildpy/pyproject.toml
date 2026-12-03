@@ -169,7 +169,6 @@ ignore = [
     "COM812", # missing-trailing-comma
     "Q001", # bad-quotes-multiline-string
     "Q002", # bad-quotes-docstring
-    "ANN401", # any-type - covered by type checking
     "UP015", # redundant-open-modes
     "RET504", # unnecessary-assign
     "TD003", # missing-todo-link

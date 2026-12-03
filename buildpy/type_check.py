@@ -63,6 +63,17 @@ class MypyMessageParser(MessageParser):
         return output
 
 
+# NOTE(krishan711): ty's equivalents of the strict settings in the bundled mypy config (https://docs.astral.sh/ty/coming-from-mypy-or-pyright/)
+STRICT_TY_RULES = [
+    'dynamic-function-decorator-return',
+    'missing-type-argument',
+    'redundant-cast',
+    'unsound-return',
+    'unused-ignore-comment',
+    'unused-type-ignore-comment',
+]
+
+
 @click.command()
 @click.argument('targets', nargs=-1)
 @click.option('-o', '--output-file', 'outputFilename', required=False, type=str)
@@ -82,8 +93,9 @@ def run(targets: list[str], outputFilename: str, outputFormat: str, configFilePa
         messageParser: MessageParser = MypyMessageParser()
         parsedMessages = messageParser.parse_messages(rawMessages=messages)
     else:
-        configFileArg = f'--config-file {configFilePath}' if configFilePath else ''
-        command = f'ty check --output-format concise {configFileArg} {" ".join(targets)}'
+        # NOTE(krishan711): rules are CLI flags rather than a bundled ty.toml because --config-file replaces the project's own ty config (like environment.extra-paths)
+        configArgs = f'--config-file {configFilePath}' if configFilePath else ' '.join(f'--error {rule}' for rule in STRICT_TY_RULES)
+        command = f'ty check --output-format concise {configArgs} {" ".join(targets)}'
         try:
             subprocess.check_output(command, stderr=subprocess.STDOUT, shell=True)  # noqa: S602
         except subprocess.CalledProcessError as exception:

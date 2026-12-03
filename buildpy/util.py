@@ -53,10 +53,10 @@ class PrettyReporter(KibaReporter):
     def get_summary(errorCount: int, warningCount: int) -> str:
         summary = ''
         if errorCount:
-            summary += chalk.red(f'{errorCount} errors')
+            summary += str(chalk.red(f'{errorCount} errors'))
         if warningCount:
             summary = f'{summary} and ' if summary else ''
-            summary += chalk.yellow(f'{warningCount} warnings')
+            summary += str(chalk.yellow(f'{warningCount} warnings'))
         return summary
 
     def create_output(self, messages: list[Message]) -> str:
@@ -79,5 +79,5 @@ class PrettyReporter(KibaReporter):
             fileOutputString = '\n'.join(fileOutputs)
             outputs.append(f'{self.get_summary(errorCount, warningCount)} in {filePath}\n{fileOutputString}\n')
         output = '\n'.join(outputs)
-        output += f'\nFailed due to {self.get_summary(totalErrorCount, totalWarningCount)}.' if (totalErrorCount or totalWarningCount) else chalk.green('Passed.')
+        output += f'\nFailed due to {self.get_summary(totalErrorCount, totalWarningCount)}.' if (totalErrorCount or totalWarningCount) else str(chalk.green('Passed.'))
         return output
