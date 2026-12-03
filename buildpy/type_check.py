@@ -2,6 +2,7 @@ import os
 import re
 import subprocess
 import sys
+import typing
 
 import click
 
@@ -63,12 +64,14 @@ class MypyMessageParser(MessageParser):
         return output
 
 
-# NOTE(krishan711): ty's equivalents of the strict settings in the bundled mypy config (https://docs.astral.sh/ty/coming-from-mypy-or-pyright/)
+# NOTE(krishan711): ty's equivalents of the strict settings in the bundled mypy config (https://docs.astral.sh/ty/coming-from-mypy-or-pyright/), plus unsound-assignment and unsound-yield to stop Any leaking in from untyped code
 STRICT_TY_RULES = [
     'dynamic-function-decorator-return',
     'missing-type-argument',
     'redundant-cast',
+    'unsound-assignment',
     'unsound-return',
+    'unsound-yield',
     'unused-ignore-comment',
     'unused-type-ignore-comment',
 ]
@@ -89,7 +92,7 @@ def run(targets: list[str], outputFilename: str, outputFormat: str, configFilePa
         try:
             subprocess.check_output(command, stderr=subprocess.STDOUT, shell=True)  # noqa: S602
         except subprocess.CalledProcessError as exception:
-            messages = exception.output.decode().split('\n')
+            messages = typing.cast(bytes, exception.output).decode().split('\n')
         messageParser: MessageParser = MypyMessageParser()
         parsedMessages = messageParser.parse_messages(rawMessages=messages)
     else:
@@ -99,7 +102,7 @@ def run(targets: list[str], outputFilename: str, outputFormat: str, configFilePa
         try:
             subprocess.check_output(command, stderr=subprocess.STDOUT, shell=True)  # noqa: S602
         except subprocess.CalledProcessError as exception:
-            messages = exception.output.decode().split('\n')
+            messages = typing.cast(bytes, exception.output).decode().split('\n')
         messageParser = TyMessageParser()
         parsedMessages = messageParser.parse_messages(rawMessages=messages)
     reporter = GitHubAnnotationsReporter() if outputFormat == 'annotations' else PrettyReporter()

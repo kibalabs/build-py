@@ -15,8 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - [MINOR] Added pytest running with test-check
 - [MINOR] Remove pylint completely
 - [MAJOR] Switch type checking to ty by default
-- [MINOR] `type-check` (ty) enables the ty rules that match the bundled mypy config's strict settings (`dynamic-function-decorator-return`, `missing-type-argument`, `redundant-cast`, `unsound-return`, `unused-ignore-comment`, `unused-type-ignore-comment`) unless `--config-file-path` is given
-- [MINOR] `lint-check` reports `ANN401` (explicit `Any` in function signatures), which mypy's `disallow_any_explicit` covered and ty does not
+- [MINOR] `type-check` (ty) enables the ty rules that match the bundled mypy config's strict settings (`dynamic-function-decorator-return`, `missing-type-argument`, `redundant-cast`, `unsound-return`, `unused-ignore-comment`, `unused-type-ignore-comment`) plus `unsound-assignment` and `unsound-yield`, which stop `Any` from untyped code leaking into assignments and `yield`s, unless `--config-file-path` is given
+- [MINOR] `lint-check` bans `typing.Any` and `typing_extensions.Any` (`TID251`) everywhere: annotations, generics and casts. mypy's `disallow_any_explicit` covered this and ty does not. `ANN401` stays ignored because `TID251` covers it
 
 ### Changed
 - [MAJOR] Updated ty to 1.0

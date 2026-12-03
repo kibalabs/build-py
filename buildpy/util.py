@@ -3,7 +3,7 @@ import json
 import os
 from collections import defaultdict
 
-from simple_chalk import chalk  # type: ignore[import-untyped]
+from simple_chalk import chalk
 
 
 @dataclasses.dataclass

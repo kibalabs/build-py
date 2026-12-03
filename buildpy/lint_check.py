@@ -2,7 +2,7 @@ import json
 import os
 import subprocess
 import sys
-from typing import Any
+import typing
 
 import click
 
@@ -13,8 +13,20 @@ from buildpy.util import PrettyReporter
 from buildpy.util import is_failing
 
 
+class RuffLocation(typing.TypedDict):
+    row: int
+    column: int
+
+
+class RuffMessage(typing.TypedDict):
+    filename: str
+    location: RuffLocation
+    code: str
+    message: str
+
+
 class RuffMessageParser(MessageParser):
-    def parse_json_messages(self, rawMessages: list[dict[str, Any]]) -> list[Message]:  # type: ignore[explicit-any]
+    def parse_json_messages(self, rawMessages: list[RuffMessage]) -> list[Message]:
         output: list[Message] = [
             Message(
                 path=rawMessage['filename'],
@@ -39,12 +51,12 @@ def run(targets: list[str], outputFilename: str, outputFormat: str, configFilePa
     currentDirectory = os.path.dirname(os.path.realpath(__file__))
     configFilePath = configFilePath or f'{currentDirectory}/pyproject.toml'
     messages: list[Message] = []
-    rawMessages = []
+    rawMessages: list[RuffMessage] = []
     command = f'ruff check --output-format json --config {configFilePath} {"--fix" if shouldFix else ""} {" ".join(targets)}'
     try:
         subprocess.check_output(command, stderr=subprocess.DEVNULL, shell=True)  # noqa: S602
     except subprocess.CalledProcessError as exception:
-        rawMessages = json.loads(exception.output.decode())
+        rawMessages = typing.cast(list[RuffMessage], json.loads(typing.cast(bytes, exception.output).decode()))
     ruffMessageParser = RuffMessageParser()
     messages += ruffMessageParser.parse_json_messages(rawMessages=rawMessages)
     command2 = f'ruff format {"--check" if not shouldFix else ""} --config {configFilePath} {" ".join(targets)}'
