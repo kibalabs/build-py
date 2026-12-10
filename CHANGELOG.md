@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - [MINOR] `lint-check` bans `typing.Any` and `typing_extensions.Any` (`TID251`) everywhere: annotations, generics and casts. mypy's `disallow_any_explicit` covered this and ty does not. `ANN401` stays ignored because `TID251` covers it
 - [MINOR] `type-check` also enables `missing-override-decorator` (every override needs `@override`, so ty reports overrides that stop overriding) and `blanket-ignore-comment` (`# ty: ignore` must name its rules)
 - [MINOR] `type-check` reports ty warnings (for example `unused-awaitable`, `deprecated`, `possibly-missing-submodule`) as errors, so the CI annotations fail on them like a local run already did
+- [MINOR] `type-check` enables ty's `missing-direct-dependency`: importing a package that the project only gets through another package is an error, so it has to be declared directly
+- [MINOR] `lint-check` enables `B904` (`raise` inside `except` without `from`, which loses the original traceback), `UP006` and `UP007` (`list[...]` and `X | None` instead of `List[...]` and `Optional[...]`)
 
 ### Changed
 - [MAJOR] Updated ty to 1.0
