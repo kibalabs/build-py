@@ -1,6 +1,6 @@
 [project]
 name = "kiba-build"
-version = "0.1.10"
+version = "0.2.0"
 description = "Kiba Labs' python building and testing utilities"
 readme = "README.md"
 requires-python = ">=3.11, <4"
