@@ -50,6 +50,7 @@ STRICT_TY_RULES = [
     'unsound-yield',
     'unused-ignore-comment',
     'unused-type-ignore-comment',
+    'missing-direct-dependency',
 ]
 
 
