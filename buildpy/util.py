@@ -3,8 +3,8 @@ import json
 import os
 from collections import defaultdict
 
+import click
 import typing_extensions
-from simple_chalk import chalk
 
 
 @dataclasses.dataclass
@@ -55,10 +55,10 @@ class PrettyReporter(KibaReporter):
     def get_summary(errorCount: int, warningCount: int) -> str:
         summary = ''
         if errorCount:
-            summary += str(chalk.red(f'{errorCount} errors'))
+            summary += click.style(f'{errorCount} errors', fg='red')
         if warningCount:
             summary = f'{summary} and ' if summary else ''
-            summary += str(chalk.yellow(f'{warningCount} warnings'))
+            summary += click.style(f'{warningCount} warnings', fg='yellow')
         return summary
 
     @typing_extensions.override
@@ -72,9 +72,9 @@ class PrettyReporter(KibaReporter):
         for filePath, fileMessages in fileMessageMap.items():
             fileOutputs = []
             for message in fileMessages:
-                location = chalk.grey(f'{filePath}:{message.line}:{message.column}')
-                color = chalk.white if message.level == 'notice' else (chalk.yellow if message.level == 'warning' else chalk.red)
-                fileOutputs.append(f'{location} [{color(message.code)}] {message.text}')
+                location = click.style(f'{filePath}:{message.line}:{message.column}', fg='bright_black')
+                color = 'white' if message.level == 'notice' else ('yellow' if message.level == 'warning' else 'red')
+                fileOutputs.append(f'{location} [{click.style(message.code, fg=color)}] {message.text}')
             errorCount = sum(1 for message in fileMessages if message.level == 'error')
             totalErrorCount += errorCount
             warningCount = sum(1 for message in fileMessages if message.level == 'warning')
@@ -82,5 +82,5 @@ class PrettyReporter(KibaReporter):
             fileOutputString = '\n'.join(fileOutputs)
             outputs.append(f'{self.get_summary(errorCount, warningCount)} in {filePath}\n{fileOutputString}\n')
         output = '\n'.join(outputs)
-        output += f'\nFailed due to {self.get_summary(totalErrorCount, totalWarningCount)}.' if (totalErrorCount or totalWarningCount) else str(chalk.green('Passed.'))
+        output += f'\nFailed due to {self.get_summary(totalErrorCount, totalWarningCount)}.' if (totalErrorCount or totalWarningCount) else click.style('Passed.', fg='green')
         return output

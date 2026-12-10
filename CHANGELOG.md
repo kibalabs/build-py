@@ -27,9 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - [PATCH] Fixed `test-check` reporting success when test files fail to import: collection errors are now reported as errors
 - [MINOR] `lint-check`, `type-check`, `security-check` and `test-check` exit with code 1 when they print a report with any error or warning (what the report already calls "Failed"), so `make` chains stop on them. With `--output-file` they still exit 0 and leave the status to whatever reads the annotations
 - [PATCH] Declared `click` and `typing-extensions`, which build-py imports but only had through other packages
+- [PATCH] Replaced `simple-chalk` (no release since 2018) with `click.style` for coloured output
 
 ### Removed
 - [MAJOR] Removed mypy: `type-check --mypy` and the bundled `[tool.mypy]`/`[tool.pydantic-mypy]` config are gone, `type-check` only runs ty
+- [MAJOR] Removed the unused `asyncclick` dependency. Projects whose scripts import `asyncclick` must now declare it themselves
 
 ## [0.1.10] - 2024-08-22
 
