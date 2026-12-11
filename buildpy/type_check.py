@@ -62,7 +62,8 @@ STRICT_TY_RULES = [
 def run(targets: list[str], outputFilename: str, outputFormat: str, configFilePath: str) -> None:
     messages: list[str] = []
     # NOTE(krishan711): rules are CLI flags rather than a bundled ty.toml because --config-file replaces the project's own ty config (like environment.extra-paths)
-    configArgs = f'--config-file {configFilePath}' if configFilePath else ' '.join(f'--error {rule}' for rule in STRICT_TY_RULES)
+    # NOTE(krishan711): missing-direct-dependency only runs with ty's uv integration, which reads the declared dependencies from uv
+    configArgs = f'--config-file {configFilePath}' if configFilePath else ' '.join([*(f'--error {rule}' for rule in STRICT_TY_RULES), "--config 'project-manager.project=\"uv\"'"])
     command = f'ty check --output-format concise {configArgs} {" ".join(targets)}'
     try:
         subprocess.check_output(command, stderr=subprocess.STDOUT, shell=True)  # noqa: S602
